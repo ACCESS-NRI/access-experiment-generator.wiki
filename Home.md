@@ -218,6 +218,56 @@ Date:   Thu Aug 14 09:28:17 2025 +1000
 
     Updated control files: ['accessom2.nml', 'config.yaml', 'ice/cice_in.nml']
 ```
+### Step 3 - Perturbations
+A `Perturbation_Experiment` block in the YAML file defines a set of related experiment runs that share a common purpose — for example, testing different values for one or more model parameters.
+
+Below is a simple example:
+
+```yaml
+Perturbation_Experiment:
+    Parameter_block1:
+        Parameter_block1_branches:  [perturb_1, perturb_2]
+        ice/cice_in.nml:
+            shortwave_nml:
+                albicei:            [0.36     , 0.39]
+                albicev:            [0.78     , 0.81]
+
+            thermo_nml:
+                chio:               [0.007    , 0.008]
+
+        ocean/input.nml:
+            ocean_nphysics_util_nml:
+                agm_closure_length: [2.5e4    , 7.5e4]
+```
+#### For this structure:
+1. `Parameter_block1` is the name of this perturbation block. You can name blocks however you like; each block groups a set of related runs.
+2. `Parameter_block1_branches` lists the branch names to be created for the runs in this block — here, `perturb_1` and `perturb_2`. These will become new Git branches starting from the control branch (e.g., `ctrl`).
+3. The remaining keys specify which configuration files to edit for each run and what values to apply.
+ - File paths are relative to the control experiment directory (`repository_directory`).
+ - The structure inside each file entry mirrors the file own format, eg,
+    - Fortran namelist parameters are grouped under their `&namelist_group_name` (as in `shortwave_nml` or `thermo_nml`),
+    - YAML configuration files follow their native key hierarchy
+
+> [!IMPORTANT]
+> You can have one or more perturbation blocks in the same YAML.
+> 
+> The branch list key must be named `<blockname>_branches` — for example, `Parameter_block1_branches` for `Parameter_block1`.
+
+#### How the generator processes a block
+
+For the example above, the generator will:
+1. Start from the control branch (`ctrl`).
+2. For each branch in `Parameter_block1_branches`:
+ - Create the branch from control (or check it out if it already exists).
+ - Apply the parameter values corresponding to that branch index:
+   - `perturb_1` uses the first value in each list (`albicei=0.36`, `agm_closure_length=2.5e4`, etc.).
+   - `perturb_2` uses the second value in each list (`albicei=0.39`, `agm_closure_length=7.5e4`, etc.).
+ - Commit the changes so the branch contains only its intended modifications.
+
+This approach makes it easy to:
+ - Vary multiple parameters at once across a set of runs,
+ - Ensure each run’s configuration is reproducible and stored in Git,
+ - Keep experiments organised and traceable, with each branch representing a single perturbation case.
 
 
 
