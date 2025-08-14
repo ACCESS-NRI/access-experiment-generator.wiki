@@ -151,17 +151,7 @@ Below is a filtered view showing three example files - `accessom2.nml`, `cice_in
 
 8 directories, 3 files
 ```
-The snippets below show the original parameter values that will be changed in each file. To represent these edits in your YAML plan, place them under the `Control_Experiment` key. For each file:
-
-> [!IMPORTANT]
-> Specify the file name exactly as it appears in the repository.
->
-> Preserve the correct hierarchy to match the file structure.
-
-For example, 
-- In `accessom2.nml`, the Fortran namelist parameter `restart_period` is inside the `date_manager_nml` group, so the YAML hierarchy must reflect this parent–child relationship.
-- In `config.yaml`, parameters such as `queue` and `walltime` appear at the top level, so they can be listed directly.
-- For files inside subdirectories (e.g. `ice/cice_in.nml`), use the relative path from the repository to the file, then follow the same hierarchy-matching approach.
+The snippets below show the original parameter values that will be changed in each file. 
 
 #### Snapshots of the original parameters in these three files
 ```f90
@@ -186,13 +176,19 @@ $ sed -n '78p;81p;106p;109p;110p' ice/cice_in.nml
     albicei = 0.39
     albicev = 0.81
 ```
+To represent these edits in your YAML plan, place them under the `Control_Experiment` key. For each file:
+
+> [!IMPORTANT]
+> Specify the file name exactly as it appears in the repository.
+>
+> Preserve the correct hierarchy to match the file structure.
+
+For example, 
+- In `accessom2.nml`, the Fortran namelist parameter `restart_period` is inside the `date_manager_nml` group, so the YAML hierarchy must reflect this parent–child relationship.
+- In `config.yaml`, parameters such as `queue` and `walltime` appear at the top level, so they can be listed directly.
+- For files inside subdirectories (e.g. `ice/cice_in.nml`), use the relative path from the repository to the file, then follow the same hierarchy-matching approach.
 
 #### Corresponding control edits in YAML:
-> [!NOTE]
-> `Control_Experiment` is a required YAML key - the parser depends on it being present.
->
-> If you don’t want to change anything in the `ctrl` branch, you can just leave it empty (no file paths or parameters underneath).
-
 ```
 Control_Experiment:
   accessom2.nml:
@@ -210,6 +206,10 @@ Control_Experiment:
     thermo_nml:
       chio: 0.001
 ```
+> [!NOTE]
+> `Control_Experiment` is a required YAML key - the parser depends on it being present.
+>
+> If you don’t want to change anything in the `ctrl` branch, you can just leave it empty (no file paths or parameters underneath).
 
 After running the generator such as follows, a new `ctrl` branch is created with these changes committed.
 
