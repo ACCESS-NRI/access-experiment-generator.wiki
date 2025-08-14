@@ -119,8 +119,11 @@ This tells the generator to:
 - Use `1deg_jra55_ryf` inside as the central config hub.
 
 ### Step 2 - Control edits
-#### Example directory 
-shown below is filtered to random three files - `accessom2.nml`, `cice_in.nml`, `config.yaml` for demonstration purpose. If you do not need to make control edits, you can skip this step and simply inherit the unmodified control configuration from the remote repository.
+#### Example directory
+> [!NOTE]
+> If you do not need to make control edits, you can skip this step and simply inherit the unmodified control configuration from the remote repository.
+
+Below is a filtered view showing three example files - `accessom2.nml`, `cice_in.nml`, `config.yaml` - selected for demonstration purposes. 
 
 ```bash
 1deg_jra55_ryf]$ tree -P "accessom2.nml|cice_in.nml|config.yaml"
