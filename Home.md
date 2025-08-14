@@ -65,10 +65,21 @@ or install from the `accessnri` conda channel,
 conda install -c accessnri experiment-generator
 ```
 
-After installation, verify the setup by checking the cli availablity and core functionality,
+After installation, verify the setup by checking,
 
 ```bash
-experiment-generator --help
+$ experiment-generator --help
+usage: experiment-generator [-h] [-i INPUT_YAML_FILE]
+
+Manage ACCESS experiments using configurable YAML input.
+If no YAML file is specified, the tool will look for 'Experiment_manager.yaml' in the current directory.
+If that file is missing, you must specify one with -i / --input-yaml-file.
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT_YAML_FILE, --input-yaml-file INPUT_YAML_FILE
+                        Path to the YAML file specifying parameter values for experiment runs.
+                        Defaults to 'Experiment_manager.yaml' if present in the current directory.
 ```
 
 ## Development setup
