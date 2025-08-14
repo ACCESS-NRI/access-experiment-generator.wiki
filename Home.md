@@ -144,8 +144,10 @@ Below is a filtered view showing three example files - `accessom2.nml`, `cice_in
 ```
 The snippets below show the original parameter values that will be changed in each file. To represent these edits in your YAML plan, place them under the `Control_Experiment` key. For each file:
 
-- **Specify the file name exactly as it appears in the repository.**
-- **Preserve the correct hierarchy to match the file structure.**
+> [!IMPORTANT]
+> Specify the file name exactly as it appears in the repository.
+>
+> Preserve the correct hierarchy to match the file structure.
 
 For example, 
 - In `accessom2.nml`, the Fortran namelist parameter `restart_period` is inside the `date_manager_nml` group, so the YAML hierarchy must reflect this parent–child relationship.
