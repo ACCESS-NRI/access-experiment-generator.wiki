@@ -131,8 +131,6 @@ This tells the generator to:
 
 ### Step 2 - Control edits
 #### Example directory
-> [!NOTE]
-> If you do not need to make control edits, you can skip this step and simply inherit the unmodified control configuration from the remote repository.
 
 Below is a filtered view showing three example files - `accessom2.nml`, `cice_in.nml`, `config.yaml` - selected for demonstration purposes. 
 
@@ -190,6 +188,11 @@ $ sed -n '78p;81p;106p;109p;110p' ice/cice_in.nml
 ```
 
 #### Corresponding control edits in YAML:
+> [!NOTE]
+> Control_Experiment is a required YAML key - the parser depends on it being present.
+>
+> If you don’t want to change anything in the `ctrl` branch, you can just leave it empty (no file paths or parameters underneath).
+
 ```
 Control_Experiment:
   accessom2.nml:
