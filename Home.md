@@ -189,7 +189,7 @@ $ sed -n '78p;81p;106p;109p;110p' ice/cice_in.nml
 
 #### Corresponding control edits in YAML:
 > [!NOTE]
-> Control_Experiment is a required YAML key - the parser depends on it being present.
+> `Control_Experiment` is a required YAML key - the parser depends on it being present.
 >
 > If you don’t want to change anything in the `ctrl` branch, you can just leave it empty (no file paths or parameters underneath).
 
