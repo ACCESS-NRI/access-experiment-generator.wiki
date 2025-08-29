@@ -1,3 +1,8 @@
+Please look up https://access-experiment-generator.access-hive.org.au/ for documentations. Below contents are deprecated.
+
+----
+
+
 Welcome to the access-experiment-generator wiki!
 
 # Overview
